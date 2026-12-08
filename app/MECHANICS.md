@@ -109,18 +109,18 @@ El original usa Alt + tecla (`DRAWING_*_TOOL_KEY` en `resources/shortcuts.xml`, 
 
 ## Agregar capa (Mayús+A)
 
-El prototipo ofrece 7 tipos (`ADDL`). El menú actual ofrece además Stop Motion, Colección y Audio; la Precomposición no se agrega desde el menú. La capa nueva se inserta sobre la actual.
+El prototipo ofrece 7 tipos (`ADDL`). El menú actual ofrece además Stop Motion, Colección, Audio y Time Code; la Precomposición no se agrega desde el menú. La capa nueva se inserta sobre la actual, salvo el color sólido, que va al fondo de la pila, y el Time Code, que va arriba.
 
 | Dato | Valor | Fuente |
 |---|---|---|
 | Atajo | Mayús+A, en la posición del cursor | medido: prototipo v0.3, mapa de teclas |
 | Tipos del prototipo | Vectorial, Mapa de bits, Color sólido, Nulo, Texto, Luz, Cámara | medido: prototipo v0.3, `ADDL` |
-| Tipos añadidos por LeonToon | Stop Motion, Colección, Audio | estimado: LeonToon, `app/src/app/dialogs.rs` |
+| Tipos añadidos por LeonToon | Stop Motion, Colección, Audio, Time Code | estimado: LeonToon, `app/src/app/dialogs.rs` |
 | Color de etiqueta | Vectorial `#fd6724`, Mapa de bits `#8fb3cf`, Sólido `#c58f5e`, Nulo y Cámara `#b7a2e6`, Texto `#e9a07a`, Luz `#f2d27a` | medido: prototipo v0.3, `addLayer` |
-| Color sólido nuevo | color crema `#f6efe2`, opacidad 40 % | medido: prototipo v0.3, `addLayer` |
+| Color sólido nuevo | color activo, opaco (100 %), al fondo de la pila (el prototipo usa crema al 40 %) | estimado: LeonToon, `app/src/app/edit.rs` (Issue #174) |
 | Cámara nueva | 3D, profundidad −2400 | medido: prototipo v0.3, `addLayer` |
 | Luz nueva | 3D, profundidad −600, Y −300 | medido: prototipo v0.3, `addLayer` |
-| Tipos sin efecto todavía | Texto, Luz y Nulo se marcan «pendiente» | estimado: LeonToon, `app/src/model.rs` |
+| Tipos sin efecto todavía | Luz y Nulo se marcan «pendiente» | estimado: LeonToon, `app/src/model.rs` |
 
 ## Vista 3D
 
@@ -157,4 +157,5 @@ Anotadas al comparar; no se decide aquí cuál es la correcta.
 - Fondo de la mesa en 2D: el prototipo usa un gris neutro; LeonToon resta 1 al verde y 2 al azul.
 - Barra de registro: el prototipo la dibuja bajo la hoja; LeonToon, dentro del borde inferior.
 - Teclas de vista: el prototipo usa solo el teclado numérico; LeonToon responde también a los números de la fila superior.
-- Agregar capa: 7 tipos en el prototipo, 10 en el menú de LeonToon.
+- Color sólido nuevo: el prototipo lo crea crema al 40 %; LeonToon, opaco con el color activo y al fondo.
+- Agregar capa: 7 tipos en el prototipo, 11 en el menú de LeonToon.
