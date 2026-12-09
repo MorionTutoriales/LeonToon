@@ -333,7 +333,7 @@ impl LeonApp {
                     for p in all.iter().filter(|p| p.category.eq_ignore_ascii_case(&cat)) {
                         let on = cur.as_ref() == Some(&p.key());
                         let tip = if p.builtin { "Pincel incluido: no se puede modificar, pero sí duplicar" } else { "Pincel guardado" };
-                        let r = self.preset_row(ui, p, on, &mut budget).on_hover_text(format!("{}\n{tip}", p.name));
+                        let r = self.preset_row(ui, p, on, &mut budget).on_hover_text(tip);
                         if on && scroll_to {
                             r.scroll_to_me(Some(egui::Align::Center));
                         }
